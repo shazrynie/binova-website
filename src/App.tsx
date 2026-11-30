@@ -6,6 +6,7 @@
 import { useState } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
+import DeveloperImpactStudio from './components/DeveloperImpactStudio';
 import SystemExplorer from './components/SystemExplorer';
 import InnovationAndRoi from './components/InnovationAndRoi';
 import StorefrontCatalog from './components/StorefrontCatalog';
@@ -56,14 +57,20 @@ export default function App() {
     setBagItems([]);
   };
 
+  const handleApplyBundle = (bundleItems: BagLineItem[]) => {
+    setBagItems(bundleItems);
+    setIsBagOpen(true);
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#090D0C] text-[#F2F5F3]">
+    <div className="min-h-screen flex flex-col bg-[#F7F9F8] text-[#111E1A]">
       <Header bagCount={totalBagCount} onOpenBag={() => setIsBagOpen(true)} />
 
       <main className="flex-1">
         <HeroSection
           onOpenPosterModal={(src, title) => setPosterModal({ src, title })}
         />
+        <DeveloperImpactStudio onApplyBundle={handleApplyBundle} />
         <SystemExplorer />
         <InnovationAndRoi />
         <StorefrontCatalog

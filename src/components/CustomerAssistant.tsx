@@ -109,7 +109,7 @@ export default function CustomerAssistant() {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open BINOVA Customer Assistant"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-[#F2F5F3] bg-[#131A18] hover:bg-[#15803D] rounded-xl shadow-2xl border border-[#2D3E37] transition-colors duration-150 cursor-pointer whitespace-nowrap"
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-white bg-[#111E1A] hover:bg-[#15803D] rounded-xl shadow-lg border border-[#24302C] transition-colors duration-150 cursor-pointer whitespace-nowrap"
         >
           <MessageSquare className="w-4 h-4 shrink-0 text-[#86EFAC]" aria-hidden="true" />
           <span>Customer Assistant</span>
@@ -120,15 +120,15 @@ export default function CustomerAssistant() {
       {isOpen && (
         <section
           aria-label="BINOVA 24/7 Customer Assistant"
-          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-[400px] z-50 bg-[#0D1311] border border-[#24302C] rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[82vh]"
+          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-[400px] z-50 bg-white border border-[#DCE4E0] rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[82vh]"
         >
           {/* Header */}
-          <div className="px-4 py-3.5 bg-[#131A18] text-[#F2F5F3] flex items-center justify-between gap-3 border-b border-[#24302C]">
+          <div className="px-4 py-3.5 bg-[#F7F9F8] text-[#111E1A] flex items-center justify-between gap-3 border-b border-[#DCE4E0]">
             <div>
-              <h2 className="font-display text-sm font-bold text-[#F2F5F3] leading-tight">
+              <h2 className="font-display text-sm font-bold text-[#111E1A] leading-tight">
                 BINOVA Customer Assistant
               </h2>
-              <p className="text-xs text-[#9FB0A8]">24/7 Product, Pricing &amp; ROI Support</p>
+              <p className="text-xs text-[#4A5D57]">24/7 Product, Pricing &amp; ROI Support</p>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -137,7 +137,7 @@ export default function CustomerAssistant() {
                 onClick={handleReset}
                 title="Clear conversation"
                 aria-label="Clear conversation"
-                className="w-8 h-8 rounded-lg bg-[#18211E] hover:bg-[#24302C] border border-[#24302C] text-[#F2F5F3] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-white hover:bg-[#EAEFED] border border-[#DCE4E0] text-[#111E1A] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -145,7 +145,7 @@ export default function CustomerAssistant() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close assistant"
-                className="w-8 h-8 rounded-lg bg-[#18211E] hover:bg-[#24302C] border border-[#24302C] text-[#F2F5F3] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-white hover:bg-[#EAEFED] border border-[#DCE4E0] text-[#111E1A] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -153,7 +153,7 @@ export default function CustomerAssistant() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#090D0C] min-h-[260px]">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F7F9F8] min-h-[260px]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -163,7 +163,7 @@ export default function CustomerAssistant() {
                   className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line ${
                     msg.role === 'user'
                       ? 'bg-[#15803D] text-white'
-                      : 'bg-[#131A18] text-[#F2F5F3] border border-[#24302C]'
+                      : 'bg-white text-[#111E1A] border border-[#DCE4E0]'
                   }`}
                 >
                   {msg.text}
@@ -173,14 +173,14 @@ export default function CustomerAssistant() {
 
             {messages.length === 1 && !isLoading && (
               <div className="pt-2 space-y-2">
-                <div className="text-xs font-medium text-[#9FB0A8]">Common customer questions:</div>
+                <div className="text-xs font-medium text-[#4A5D57]">Common customer questions:</div>
                 <div className="flex flex-col gap-1.5">
                   {STARTER_PROMPTS.map((prompt) => (
                     <button
                       key={prompt}
                       type="button"
                       onClick={() => void sendQuestion(prompt)}
-                      className="text-left text-xs font-medium text-[#F2F5F3] bg-[#131A18] hover:bg-[#18211E] border border-[#24302C] rounded-lg px-3 py-2 transition-colors cursor-pointer"
+                      className="text-left text-xs font-medium text-[#111E1A] bg-white hover:bg-[#EAEFED] border border-[#DCE4E0] rounded-lg px-3 py-2 transition-colors cursor-pointer"
                     >
                       {prompt}
                     </button>
@@ -191,7 +191,7 @@ export default function CustomerAssistant() {
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-[#131A18] border border-[#24302C] rounded-xl px-3.5 py-2.5 text-xs text-[#9FB0A8]">
+                <div className="bg-white border border-[#DCE4E0] rounded-xl px-3.5 py-2.5 text-xs text-[#4A5D57]">
                   Checking BINOVA specifications...
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function CustomerAssistant() {
             {errorMsg && (
               <div
                 role="alert"
-                className="p-3 text-xs text-red-200 bg-red-950/60 border border-red-800 rounded-lg"
+                className="p-3 text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg"
               >
                 {errorMsg}
               </div>
@@ -212,7 +212,7 @@ export default function CustomerAssistant() {
           {/* Input Bar */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 bg-[#131A18] border-t border-[#24302C] flex items-center gap-2"
+            className="p-3 bg-white border-t border-[#DCE4E0] flex items-center gap-2"
           >
             <input
               type="text"
@@ -221,13 +221,13 @@ export default function CustomerAssistant() {
               placeholder="Ask about pricing, chutes, ROI, or upgrades..."
               aria-label="Ask BINOVA Customer Assistant"
               disabled={isLoading}
-              className="flex-1 px-3 py-2 text-sm bg-[#18211E] border border-[#24302C] rounded-lg text-[#F2F5F3] placeholder:text-[#9FB0A8] focus:outline-none focus:border-[#4ADE80] disabled:opacity-60"
+              className="flex-1 px-3 py-2 text-sm bg-[#F7F9F8] border border-[#DCE4E0] rounded-lg text-[#111E1A] placeholder:text-[#4A5D57] focus:outline-none focus:border-[#15803D] disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               aria-label="Send question"
-              className="w-10 h-10 rounded-lg bg-[#15803D] hover:bg-[#16A34A] disabled:bg-[#24302C] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="w-10 h-10 rounded-lg bg-[#15803D] hover:bg-[#166534] disabled:bg-[#94A3B8] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
               <Send className="w-4 h-4" />
             </button>
